@@ -1,0 +1,48 @@
+<p>products works!</p>
+<h2>Products List</h2>
+
+<table border="1" cellpadding="8">
+  <tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Price</th>
+    <th>Action</th>
+  </tr>
+
+  <tr *ngFor="let p of products">
+    <td>{{ p.id }}</td>
+    <td>{{ p.name }}</td>
+    <td>{{ p.price }}</td>
+    <td>
+      <button (click)="selectProduct(p)">Select</button>
+      <button (click)="deleteProduct(p)">Delete</button>
+      <button (click)="startEdit(p)">Edit</button>
+    </td>
+  </tr>
+</table>
+
+<!-- Selected product -->
+<div *ngIf="selectedProduct">
+  <h3>Selected Product</h3>
+  <p>ID : {{ selectedProduct.id }}</p>
+  <p>Name : {{ selectedProduct.name }}</p>
+  <p>Price : {{ selectedProduct.price }}</p>
+</div>
+
+<!-- Add / Edit form -->
+<h3>{{ editMode ? 'Edit Product' : 'Add Product' }}</h3>
+
+<form (ngSubmit)="addProduct()">
+  <label>ID:</label>
+  <input type="number" [(ngModel)]="newProduct.id" name="id">
+
+  <label>Name:</label>
+  <input type="text" [(ngModel)]="newProduct.name" name="name">
+
+  <label>Price:</label>
+  <input type="number" [(ngModel)]="newProduct.price" name="price">
+
+  <button type="submit">
+    {{ editMode ? 'Update' : 'Add' }}
+  </button>
+</form>
